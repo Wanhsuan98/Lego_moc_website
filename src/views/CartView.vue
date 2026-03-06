@@ -107,58 +107,42 @@
   </main>
 </template>
 
-<script>
+<script setup>
 import { useCartStore } from '../store/cart';
 import { ref } from 'vue';
 
-export default {
-  name: 'CartView',
-  setup() {
-    const cartStore = useCartStore();
-    const showModal = ref(false);
-    const itemToRemove = ref(null);
-    const actionType = ref(null);
+const cartStore = useCartStore();
+const showModal = ref(false);
+const itemToRemove = ref(null);
+const actionType = ref(null);
 
-    const showConfirmModal = (itemId, type) => {
-      itemToRemove.value = itemId;
-      actionType.value = type;
-      showModal.value = true;
-    };
+const showConfirmModal = (itemId, type) => {
+  itemToRemove.value = itemId;
+  actionType.value = type;
+  showModal.value = true;
+};
 
-    const closeModal = () => {
-      showModal.value = false;
-      itemToRemove.value = null;
-      actionType.value = null;
-    };
+const closeModal = () => {
+  showModal.value = false;
+  itemToRemove.value = null;
+  actionType.value = null;
+};
 
-    const confirmAction = () => {
-      if (itemToRemove.value === null) return;
+const confirmAction = () => {
+  if (itemToRemove.value === null) return;
 
-      // Since both actions result in removal, we can simplify
-      cartStore.removeFromCart(itemToRemove.value);
-      closeModal();
-    };
+  // Since both actions result in removal, we can simplify
+  cartStore.removeFromCart(itemToRemove.value);
+  closeModal();
+};
 
-    const decrementWithConfirm = (itemId) => {
-      const item = cartStore.cartItems.find(item => item.id === itemId);
-      
-      if (item?.quantity === 1) {
-        showConfirmModal(itemId, 'remove'); // Simplified action type
-      } else {
-        cartStore.decrementQuantity(itemId);
-      }
-    };
-
-    return {
-      cartStore,
-      showModal,
-      itemToRemove,
-      actionType,
-      showConfirmModal,
-      closeModal,
-      confirmAction,
-      decrementWithConfirm
-    };
+const decrementWithConfirm = (itemId) => {
+  const item = cartStore.cartItems.find(item => item.id === itemId);
+  
+  if (item?.quantity === 1) {
+    showConfirmModal(itemId, 'remove'); // Simplified action type
+  } else {
+    cartStore.decrementQuantity(itemId);
   }
 };
 </script>

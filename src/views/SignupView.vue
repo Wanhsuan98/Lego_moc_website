@@ -12,7 +12,7 @@
           <input type="text" required v-model="userName" />
 
           <label>Password:</label>
-          <input type="Password" required v-model="Password" />
+          <input type="Password" required v-model="password" />
           <div v-if="passwordError" class="error">{{ passwordError }}</div>
 
           <label>GENDER </label>
@@ -47,38 +47,32 @@
   <router-view></router-view>
 </template>
 
-<script>
+<script setup>
+import { ref } from "vue";
 import Navbar from "../components/Navbar.vue";
 import Footer1 from "../components/Footer.vue";
 
-export default {
-  name: "LoginView",
-  components: { Navbar, Footer1 },
-  data() {
-    return {
-      email: "",
-      Password: "",
-      passwordError: "",
-      userName: "",
-    };
-  },
-  methods: {
-    handleSubmit() {
-      // console.log('from submitted')
-      this.passwordError =
-        this.password.length > 5
-          ? ""
-          : "password must be at least 6 charts long";
+const email = ref("");
+const password = ref("");
+const passwordError = ref("");
+const userName = ref("");
+const gender = ref("male");
+const terms = ref(false);
 
-      if (!this.passwordError) {
-        console.log("email: ", this.email);
-        console.log("password: ", this.password);
-        console.log("gender: ", this.gender);
-        console.log("username: ", this.userName);
-        console.log("terms accepted: ", this.accept);
-      }
-    },
-  },
+const handleSubmit = () => {
+  passwordError.value =
+    password.value.length > 5
+      ? ""
+      : "password must be at least 6 characters long";
+
+  if (!passwordError.value) {
+    console.log("email: ", email.value);
+    console.log("password: ", password.value);
+    console.log("gender: ", gender.value);
+    console.log("username: ", userName.value);
+    console.log("terms accepted: ", terms.value);
+    // 這裡通常會串接註冊 API
+  }
 };
 </script>
 

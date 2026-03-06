@@ -102,101 +102,52 @@
   </main>
 </template>
 
-<script>
-import { ref, computed } from 'vue';
+<script setup>
+import { ref } from 'vue';
 import { useCartStore } from "../../store/cart";
 import { useProductsStore } from "../../store/products";
 import { useFavoritesStore } from "../../store/favorite";
 
-export default {
-  setup() {
-    const cartStore = useCartStore();
-    const productsStore = useProductsStore();
-    const favoritesStore = useFavoritesStore();
+const cartStore = useCartStore();
+const productsStore = useProductsStore();
+const favoritesStore = useFavoritesStore();
 
-    // Notification Composables
-    const useNotification = () => {
-      const showNotification = ref(false);
-      const showFavoriteNotification = ref(false);
-      const favoriteNotificationMessage = ref("");
+// Notification State
+const showNotification = ref(false);
+const showFavoriteNotification = ref(false);
+const favoriteNotificationMessage = ref("");
 
-      const triggerNotification = (type = "cart") => {
-        if (type === "cart") {
-          showNotification.value = true;
-        } else {
-          showFavoriteNotification.value = true;
-        }
-        setTimeout(() => {
-          showNotification.value = false;
-          showFavoriteNotification.value = false;
-        }, 2000);
-      };
+const triggerNotification = (type = "cart") => {
+  if (type === "cart") {
+    showNotification.value = true;
+  } else {
+    showFavoriteNotification.value = true;
+  }
+  setTimeout(() => {
+    showNotification.value = false;
+    showFavoriteNotification.value = false;
+  }, 2000);
+};
 
-      return {
-        showNotification,
-        showFavoriteNotification,
-        favoriteNotificationMessage,
-        triggerNotification,
-      };
-    };
+const addToCartWithNotification = (itemId) => {
+  try {
+    cartStore.addToCart(itemId);
+    triggerNotification("cart");
+  } catch (error) {
+    console.error("Failed to add to cart:", error);
+  }
+};
 
-    const {
-      showNotification,
-      showFavoriteNotification,
-      favoriteNotificationMessage,
-      triggerNotification,
-    } = useNotification();
-
-    return {
-      cartStore,
-      productsStore,
-      favoritesStore,
-      showNotification,
-      showFavoriteNotification,
-      favoriteNotificationMessage,
-      triggerNotification,
-    };
-  },
-  computed: {
-    cart: computed(() => {
-      return this.items?.filter((item) => item.quantity > 0) || [];
-    }),
-
-    totalQuantity: computed(() => {
-      return this.items?.reduce((total, item) => total + item.quantity, 0) || 0;
-    }),
-  },
-
-  methods: {
-    getItemQuantity(itemId) {
-      return (
-        this.cartStore.cart?.find((item) => item.id === itemId)?.quantity ?? 0
-      );
-    },
-
-    addToCartWithNotification(itemId) {
-      try {
-        this.cartStore.addToCart(itemId);
-        this.triggerNotification("cart");
-      } catch (error) {
-        console.error("Failed to add to cart:", error);
-      }
-    },
-
-    toggleFavorite(item) {
-      try {
-        this.favoritesStore.toggleFavorite(item.id);
-        this.favoriteNotificationMessage = this.favoritesStore.isFavorite(
-          item.id
-        )
-          ? "Added to favorites!"
-          : "Removed from favorites!";
-        this.triggerNotification("favorite");
-      } catch (error) {
-        console.error("Failed to toggle favorite:", error);
-      }
-    },
-  },
+const toggleFavorite = (item) => {
+  try {
+    favoritesStore.toggleFavorite(item.id);
+    favoriteNotificationMessage.value = favoritesStore.isFavorite(item.id)
+      ? "Added to favorites!"
+      : "Removed from favorites!";
+    triggerNotification("favorite");
+  } catch (error) {
+    console.error("Failed to toggle favorite:", error);
+  }
 };
 </script>
 

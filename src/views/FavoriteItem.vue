@@ -53,43 +53,29 @@
   </main>
 </template>
 
-<script>
+<script setup>
 import { useFavoritesStore } from "../store/favorite";
 import { ref } from "vue";
 
-export default {
-  name: "FavoriteItem",
-  setup() {
-    const favoritesStore = useFavoritesStore();
-    const showModal = ref(false);
-    const itemToRemove = ref(null);
+const favoritesStore = useFavoritesStore();
+const showModal = ref(false);
+const itemToRemove = ref(null);
 
-    const showConfirmModal = (itemId) => {
-      itemToRemove.value = itemId;
-      showModal.value = true;
-    };
+const showConfirmModal = (itemId) => {
+  itemToRemove.value = itemId;
+  showModal.value = true;
+};
 
-    const closeModal = () => {
-      showModal.value = false;
-      itemToRemove.value = null;
-    };
+const closeModal = () => {
+  showModal.value = false;
+  itemToRemove.value = null;
+};
 
-    const confirmRemove = () => {
-      if (itemToRemove.value !== null) {
-        favoritesStore.removeFromFavorites(itemToRemove.value);
-        closeModal();
-      }
-    };
-
-    return {
-      showModal,
-      itemToRemove,
-      showConfirmModal,
-      closeModal,
-      confirmRemove,
-      favoritesStore,
-    };
-  },
+const confirmRemove = () => {
+  if (itemToRemove.value !== null) {
+    favoritesStore.removeFromFavorites(itemToRemove.value);
+    closeModal();
+  }
 };
 </script>
 

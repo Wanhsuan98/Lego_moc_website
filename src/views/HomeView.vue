@@ -14,6 +14,9 @@
   <router-view></router-view>
 </template>
 
+<script setup>
+</script>
+
 <style scoped>
 * {
   margin: 0;
@@ -55,7 +58,3 @@
   width: 100%;
 }
 </style>
-
-<script>
-export default {};
-</script>

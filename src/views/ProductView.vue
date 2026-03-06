@@ -8,6 +8,12 @@
   <Footer1></Footer1>
 </template>
 
+<script setup>
+import Navbar from "../components/Navbar.vue";
+import Footer1 from "../components/Footer.vue";
+import ProductSummaryCard from "../components/products/ProductSummaryCard.vue";
+</script>
+
 <style scoped>
 .body {
   margin: 0px;
@@ -22,14 +28,3 @@
   width: 100%;
 }
 </style>
-
-<script>
-import Navbar from "../components/Navbar.vue";
-import Footer1 from "../components/Footer.vue";
-import ProductSummaryCard from "../components/products/ProductSummaryCard.vue";
-
-export default {
-  name: "ProductView",
-  components: { Navbar, Footer1, ProductSummaryCard },
-};
-</script>

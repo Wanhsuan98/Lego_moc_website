@@ -23,48 +23,35 @@
   <router-view></router-view>
 </template>
 
-<script>
+<script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Navbar from "../components/Navbar.vue"
 import Footer1 from "../components/Footer.vue"
 import AuthService from "@/service/AuthService"
 
-export default {
-  name: "LoginView",
-  components: { Navbar, Footer1 },
-  setup() {
-    const router = useRouter()
-    
-    const username = ref('')
-    const password = ref('')
-    const passwordError = ref('')
+const router = useRouter()
 
-    // form
-    const handleSubmit = async () => {
-      passwordError.value = ""
+const username = ref('')
+const password = ref('')
+const passwordError = ref('')
 
-      if (password.value.length <= 3) {
-        passwordError.value = "密碼長度需大於 3 個字符"
-        return
-      }
+// form
+const handleSubmit = async () => {
+  passwordError.value = ""
 
-      try {
-        await AuthService.login(username.value, password.value)
-        username.value = ""
-        password.value = ""
-        router.push("/product")
-      } catch (error) {
-        passwordError.value = error.message || "登入失敗，請檢查帳號或密碼"
-      }
-    }
+  if (password.value.length <= 3) {
+    passwordError.value = "密碼長度需大於 3 個字符"
+    return
+  }
 
-    return {
-      username,
-      password,
-      passwordError,
-      handleSubmit
-    }
+  try {
+    await AuthService.login(username.value, password.value)
+    username.value = ""
+    password.value = ""
+    router.push("/product")
+  } catch (error) {
+    passwordError.value = error.message || "登入失敗，請檢查帳號或密碼"
   }
 }
 </script>

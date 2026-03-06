@@ -1,10 +1,28 @@
 const { defineConfig } = require('@vue/cli-service')
-module.exports = defineConfig({
-  transpileDependencies: true
-})
+const webpack = require('webpack')
 
-module.exports = {
+module.exports = defineConfig({
+  transpileDependencies: true,
   publicPath: process.env.NODE_ENV === 'production'
     ? '/vue-cli_s1/'
-    : '/'
-}
+    : '/',
+  chainWebpack: config => {
+    // 注入 jQuery
+    config.plugin('provide').use(webpack.ProvidePlugin, [{
+      $: 'jquery',
+      jquery: 'jquery',
+      jQuery: 'jquery',
+      'window.jQuery': 'jquery'
+    }]);
+
+    // 定義 Vue 3 Feature Flags 以消除警告
+    config.plugin('define').tap((definitions) => {
+      Object.assign(definitions[0], {
+        '__VUE_OPTIONS_API__': JSON.stringify(true),
+        '__VUE_PROD_DEVTOOLS__': JSON.stringify(false),
+        '__VUE_PROD_HYDRATION_MISMATCH_DETAILS__': JSON.stringify(false)
+      })
+      return definitions
+    })
+  }
+})
