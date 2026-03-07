@@ -3,9 +3,7 @@ const webpack = require('webpack')
 
 module.exports = defineConfig({
   transpileDependencies: true,
-  publicPath: process.env.NODE_ENV === 'production'
-    ? '/vue-cli_s1/'
-    : '/',
+  publicPath: '/',
   chainWebpack: config => {
     // 注入 jQuery
     config.plugin('provide').use(webpack.ProvidePlugin, [{
