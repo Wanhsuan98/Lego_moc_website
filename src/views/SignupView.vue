@@ -49,8 +49,10 @@
 
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import Navbar from "../components/Navbar.vue";
 import Footer1 from "../components/Footer.vue";
+import AuthService from "@/service/AuthService";
 
 const email = ref("");
 const password = ref("");
@@ -59,19 +61,29 @@ const userName = ref("");
 const gender = ref("male");
 const terms = ref(false);
 
-const handleSubmit = () => {
+const router = useRouter();
+
+const handleSubmit = async () => {
   passwordError.value =
     password.value.length > 5
       ? ""
       : "password must be at least 6 characters long";
 
   if (!passwordError.value) {
-    console.log("email: ", email.value);
-    console.log("password: ", password.value);
-    console.log("gender: ", gender.value);
-    console.log("username: ", userName.value);
-    console.log("terms accepted: ", terms.value);
-    // 這裡通常會串接註冊 API
+    try {
+      const userData = {
+        username: userName.value,
+        email: email.value,
+        password: password.value,
+        gender: gender.value
+      };
+      
+      await AuthService.signup(userData);
+      alert("註冊成功！請登入");
+      router.push("/login");
+    } catch (error) {
+      passwordError.value = error.message;
+    }
   }
 };
 </script>

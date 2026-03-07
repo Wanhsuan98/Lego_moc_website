@@ -1,16 +1,19 @@
 import axios from "axios";
 
-class AuthService {
-  #apiUrl = "http://localhost:3000/api";
+// 優先使用環境變數，若無則使用本地地址
+const API_URL = (process.env.VUE_APP_API_URL && process.env.VUE_APP_API_URL !== "undefined")
+  ? process.env.VUE_APP_API_URL
+  : "http://localhost:8000/api";
 
+class AuthService {
   async login(username, password) {
     try {
-      console.log("Sending login request:", { username, password }); // Debug 日誌
-      const response = await axios.post(`${this.#apiUrl}/login`, {
+      console.log("Sending login request to backend...");
+      const response = await axios.post(`${API_URL}/login`, {
         username,
         password,
       });
-      console.log("Response:", response.data); // Debug 日誌
+
       if (response.data.success) {
         localStorage.setItem("user", JSON.stringify(response.data.user));
         return response.data.user;
@@ -18,8 +21,20 @@ class AuthService {
         throw new Error(response.data.message || "登入失敗");
       }
     } catch (error) {
-      console.error("Login error:", error); // Debug 日誌
-      throw new Error(error.message || "登入失敗"); // 確保是 new Error
+      const errorMsg = error.response?.data?.detail || error.message || "登入失敗";
+      console.error("Login error:", errorMsg);
+      throw new Error(errorMsg);
+    }
+  }
+
+  async signup(userData) {
+    try {
+      console.log("Sending signup request to backend...");
+      const response = await axios.post(`${API_URL}/signup`, userData);
+      return response.data;
+    } catch (error) {
+      const errorMsg = error.response?.data?.detail || error.message || "註冊失敗";
+      throw new Error(errorMsg);
     }
   }
 
