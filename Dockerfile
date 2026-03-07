@@ -1,13 +1,17 @@
+# 使用官方 Python 輕量版映像檔
 FROM python:3.11-slim
 
 # 設定工作目錄
 WORKDIR /app
 
-# 複製目前資料夾（即 backend/ 下的所有內容）到容器
-COPY . .
+# 複製依賴清單
+COPY backend/requirements.txt ./
 
 # 安裝依賴
 RUN pip install --no-cache-dir -r requirements.txt
+
+# 複製後端程式碼
+COPY backend/ .
 
 EXPOSE 8000
 
