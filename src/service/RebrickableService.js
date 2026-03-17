@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const getApiUrl = () => {
-  let envUrl = process.env.VUE_APP_API_URL;
+  let envUrl = import.meta.env.VITE_API_URL;
   if (!envUrl || envUrl === "undefined" || !envUrl.startsWith("http")) {
     return "http://localhost:8000/api";
   }
